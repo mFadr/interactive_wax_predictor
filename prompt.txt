@@ -1,0 +1,9 @@
+Navrhni mi aplikaci, která bude postavena na webstorm projektu (v projektu bude pozdělena na složky frontend a backend)
+Bude postave na základě těchno prvků: React a JavaScript, podrobněji
+1. vite: npm create vite@latest (již vytvořeno v projektu)
+2. project name: predikce_vosku (již vytvořeno)
+3. bude mít funkce, pomocí select option filtrů v reactu - uživatel si bude moc zvolit konkrétní podmínky a ty mu pak dle obsahu nahraného v pocasi_aktivita.txt (který vychází z huginu) vybere stejně jako v huginu stejný vosk dle zvolených kritérii.
+4. Celý frontend bude založený na interaktivních prvcích. Bude obsahovat vysvětlivky pro každý prvek a i pro samotné vosky. Informace k voskům zde: https://swixsport.com/eu/article/wax/fluorine-free-ski-waxing-swix
+(v hugin outputu mají vosky pouze základní číslo, jinak ve vycházelo z řady TS)
+Pokud bude v zadání něco nejasného, připrav mi otázky na dopnění podrobností. Jako výstup chci mít funkční aplikaci. 
+Na frontendu používej minimalistícký design - chci aby všechen text byl psát ve variacích písma courier new a použity byly hranaté/ostré prvky.

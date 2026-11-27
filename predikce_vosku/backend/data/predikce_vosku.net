@@ -1,0 +1,249 @@
+class predikce_vosku
+{
+    inputs = ();
+    outputs = ();
+    node_size = (80 40);
+    label = "Predikce vosku \342\200\223 Swix Top Speed";
+    HR_Desc = "V\303\275b\304\233r fluor-free skluzn\303\251ho vosku Swix TS podle po\304\215as\303\255, teploty, vlhkosti a typu sn\304\233hu.";
+    HR_Propagate_AutoNormal = "1";
+    HR_Propagate_AutoSum = "1";
+    HR_Propagate_Auto = "1";
+
+    node Pocasi
+    {
+	label = "Po\304\215as\303\255";
+	position = (120 60);
+	states = ("slune\304\215no" "zata\305\276eno" "sn\304\233\305\276en\303\255" "mlha/mrholen\303\255");
+	HR_Desc = "Aktu\303\241ln\303\255 po\304\215as\303\255 na trati. Ovliv\305\210uje pravd\304\233podobnou teplotu, vlhkost i typ sn\304\233hu \342\200\223 pokud je nezn\303\241\305\241, s\303\255\305\245 je odhadne z po\304\215as\303\255.";
+	HR_State_0 = "Jasno, slune\304\215n\303\255 svit. P\305\231es den m\305\257\305\276e sn\303\255h na slunci rychle m\304\233knout.";
+	HR_State_1 = "Bez slunce, stabiln\304\233j\305\241\303\255 teploty b\304\233hem dne.";
+	HR_State_2 = "Pad\303\241 nov\303\275 sn\303\255h \342\200\223 ostr\303\251 krystaly, kter\303\251 jsou pro skluz agresivn\303\255.";
+	HR_State_3 = "Vysok\303\241 vlhkost, teplota kolem nuly nebo nad nulou, sn\303\255h vlhne.";
+	HR_NodeSize = "(140, 60)";
+	HR_Group = "0";
+    }
+
+    node Teplota
+    {
+	label = "Teplota sn\304\233hu";
+	position = (120 220);
+	states = ("-18 a\305\276 -12 \302\260C" "-12 a\305\276 -8 \302\260C" "-8 a\305\276 -4 \302\260C" "-4 a\305\276 0 \302\260C" "0 a\305\276 +4 \302\260C" "+4 a\305\276 +10 \302\260C");
+	HR_Desc = "Teplota sn\304\233hu (nebo vzduchu, pokud teplotu sn\304\233hu nezn\303\241\305\241). Je to hlavn\303\255 krit\303\251rium v\303\275b\304\233ru vosku \342\200\223 ka\305\276d\303\275 vosk TS m\303\241 sv\303\251 teplotn\303\255 rozmez\303\255.";
+	HR_State_0 = "Velmi chladno, tvrd\303\275 such\303\275 sn\303\255h.";
+	HR_State_1 = "Chladno, such\303\275 sn\303\255h.";
+	HR_State_2 = "M\303\255rn\303\275 mr\303\241z \342\200\223 nej\304\215ast\304\233j\305\241\303\255 podm\303\255nky b\304\233\305\276eck\303\251 sez\303\263ny.";
+	HR_State_3 = "Teplota t\304\233sn\304\233 pod nulou, sn\303\255h za\304\215\303\255n\303\241 vlhnout.";
+	HR_State_4 = "Kolem nuly a m\303\255rn\304\233 nad, vlhk\303\275 sn\303\255h.";
+	HR_State_5 = "Teplo, mokr\303\275 nebo firnov\303\275 sn\303\255h.";
+	HR_NodeSize = "(140, 60)";
+	HR_Group = "0";
+    }
+
+    node Vlhkost
+    {
+	label = "Vlhkost vzduchu";
+	position = (380 60);
+	states = ("n\303\255zk\303\241 (< 50 %)" "st\305\231edn\303\255 (50\342\200\22380 %)" "vysok\303\241 (> 80 %)");
+	HR_Desc = "Relativn\303\255 vlhkost vzduchu. P\305\231i vysok\303\251 vlhkosti vol\303\255me sp\303\255\305\241e teplej\305\241\303\255 vosk, p\305\231i n\303\255zk\303\251 (such\303\275 vzduch) sp\303\255\305\241e studen\304\233j\305\241\303\255.";
+	HR_State_0 = "Such\303\275 vzduch, typicky jasn\303\251 mraziv\303\251 dny.";
+	HR_State_1 = "B\304\233\305\276n\303\241 vlhkost.";
+	HR_State_2 = "Vlhk\303\275 vzduch \342\200\223 mlha, sn\304\233\305\276en\303\255, obleva.";
+	HR_NodeSize = "(140, 60)";
+	HR_Group = "0";
+    }
+
+    node Snih
+    {
+	label = "Typ sn\304\233hu";
+	position = (380 220);
+	states = ("nov\303\275" "jemn\303\275" "p\305\231em\304\233n\304\233n\303\275 (star\303\275)" "um\304\233l\303\275" "mokr\303\275 / firn");
+	HR_Desc = "Stav sn\304\233hu na trati. Nov\303\275 a jemn\303\275 sn\303\255h m\303\241 ostr\303\251 krystaly (vhodn\303\275 pr\303\241\305\241kov\303\275 TSP), p\305\231em\304\233n\304\233n\303\275/star\303\275 sn\303\255h je zakulacen\303\275 (vhodn\303\275 tuh\303\275 TSB).";
+	HR_State_0 = "\304\214erstv\304\233 napadan\303\275 nebo padaj\303\255c\303\255 sn\303\255h, ostr\303\251 krystaly.";
+	HR_State_1 = "Jemnozrnn\303\275 such\303\275 sn\303\255h, krystaly se ji\305\276 \304\215\303\241ste\304\215n\304\233 zaoblily.";
+	HR_State_2 = "Star\303\275, p\305\231em\304\233n\304\233n\303\275 sn\303\255h \342\200\223 zrna jsou zakulacen\303\241 a v\304\233t\305\241\303\255. Swix: ide\303\241ln\303\255 pro TSB.";
+	HR_State_3 = "Technick\303\275 sn\303\255h \342\200\223 tvrd\303\275, abrazivn\303\255 a \304\215asto \305\241pinav\303\275.";
+	HR_State_4 = "Mokr\303\275 sn\303\255h nebo firn, ve stop\304\233 voln\303\241 voda.";
+	HR_NodeSize = "(140, 60)";
+	HR_Group = "0";
+    }
+
+    node Vosk
+    {
+	label = "Vosk (\305\231ada TS)";
+	position = (250 380);
+	states = ("5" "6" "7" "8" "10");
+	HR_Desc = "Doporu\304\215en\303\275 skluzn\303\275 vosk Swix Top Speed. Stav je z\303\241kladn\303\255 \304\215\303\255slo vosku (5 = TS5, 6 = TS6 \342\200\246).";
+	HR_State_0 = "TS5: -10 a\305\276 -18 \302\260C, velmi studen\303\275 a tvrd\303\275 sn\303\255h.";
+	HR_State_1 = "TS6: -6 a\305\276 -12 \302\260C, studen\303\275 such\303\275 sn\303\255h.";
+	HR_State_2 = "TS7: -2 a\305\276 -8 \302\260C, univerz\303\241ln\303\255 mraziv\303\251 podm\303\255nky.";
+	HR_State_3 = "TS8: -4 a\305\276 +4 \302\260C, kolem nuly, vlhnouc\303\255 sn\303\255h.";
+	HR_State_4 = "TS10: 0 a\305\276 +10 \302\260C, mokr\303\275 sn\303\255h a firn.";
+	HR_NodeSize = "(140, 60)";
+	HR_Group = "0";
+    }
+
+    node Forma
+    {
+	label = "Forma vosku";
+	position = (500 380);
+	states = ("TSP pr\303\241\305\241ek" "TSB tuh\303\275" "TSL tekut\303\275");
+	HR_Desc = "Doporu\304\215en\303\241 forma vosku \305\231ady TS \342\200\223 pr\303\241\305\241ek (TSP), tuh\303\275 vosk (TSB) nebo tekut\303\275 (TSL).";
+	HR_State_0 = "Top Speed Powder \342\200\223 nejlep\305\241\303\255 na nov\303\275 a jemn\303\275 sn\303\255h.";
+	HR_State_1 = "Top Speed Black (tuh\303\275) \342\200\223 nejlep\305\241\303\255 na p\305\231em\304\233n\304\233n\303\275 (star\303\275) sn\303\255h.";
+	HR_State_2 = "Top Speed Liquid \342\200\223 rychl\303\241 aplikace, nan\303\241\305\241\303\255 se a le\305\241t\303\255 pomoc\303\255 Roto Fleece.";
+	HR_NodeSize = "(140, 60)";
+	HR_Group = "0";
+    }
+
+    potential (Pocasi)
+    {
+	data = ( 0.3 0.35 0.25 0.1 );
+    }
+
+    potential (Teplota | Pocasi)
+    {
+	data = (( 0.1 0.18 0.27 0.22 0.15 0.08 )	%  Pocasi=slunečno
+		( 0.08 0.15 0.25 0.25 0.17 0.1 )	%  Pocasi=zataženo
+		( 0.07 0.18 0.32 0.3 0.11 0.02 )	%  Pocasi=sněžení
+		( 0.01 0.03 0.08 0.25 0.38 0.25 ));	%  Pocasi=mlha/mrholení
+    }
+
+    potential (Vlhkost | Pocasi)
+    {
+	data = (( 0.5 0.4 0.1 )	%  Pocasi=slunečno
+		( 0.2 0.55 0.25 )	%  Pocasi=zataženo
+		( 0.05 0.35 0.6 )	%  Pocasi=sněžení
+		( 0.02 0.18 0.8 ));	%  Pocasi=mlha/mrholení
+    }
+
+    potential (Snih | Pocasi Teplota)
+    {
+	data = (( 0.05 0.25 0.45 0.2 0.05 )	%  Pocasi=slunečno  Teplota=-18 až -12 °C
+		( 0.05 0.25 0.45 0.2 0.05 )	%  Pocasi=slunečno  Teplota=-12 až -8 °C
+		( 0.048 0.238 0.429 0.19 0.095 )	%  Pocasi=slunečno  Teplota=-8 až -4 °C
+		( 0.04 0.2 0.36 0.16 0.24 )	%  Pocasi=slunečno  Teplota=-4 až 0 °C
+		( 0.025 0.037 0.222 0.099 0.617 )	%  Pocasi=slunečno  Teplota=0 až +4 °C
+		( 0.004 0.02 0.119 0.053 0.804 )	%  Pocasi=slunečno  Teplota=+4 až +10 °C
+		( 0.1 0.3 0.35 0.2 0.05 )	%  Pocasi=zataženo  Teplota=-18 až -12 °C
+		( 0.1 0.3 0.35 0.2 0.05 )	%  Pocasi=zataženo  Teplota=-12 až -8 °C
+		( 0.095 0.286 0.334 0.19 0.095 )	%  Pocasi=zataženo  Teplota=-8 až -4 °C
+		( 0.08 0.24 0.28 0.16 0.24 )	%  Pocasi=zataženo  Teplota=-4 až 0 °C
+		( 0.05 0.045 0.176 0.101 0.628 )	%  Pocasi=zataženo  Teplota=0 až +4 °C
+		( 0.008 0.024 0.094 0.054 0.82 )	%  Pocasi=zataženo  Teplota=+4 až +10 °C
+		( 0.7 0.15 0.05 0.08 0.02 )	%  Pocasi=sněžení  Teplota=-18 až -12 °C
+		( 0.7 0.15 0.05 0.08 0.02 )	%  Pocasi=sněžení  Teplota=-12 až -8 °C
+		( 0.666 0.143 0.048 0.076 0.067 )	%  Pocasi=sněžení  Teplota=-8 až -4 °C
+		( 0.56 0.12 0.04 0.064 0.216 )	%  Pocasi=sněžení  Teplota=-4 až 0 °C
+		( 0.334 0.021 0.024 0.038 0.583 )	%  Pocasi=sněžení  Teplota=0 až +4 °C
+		( 0.062 0.013 0.015 0.023 0.887 )	%  Pocasi=sněžení  Teplota=+4 až +10 °C
+		( 0.08 0.1 0.35 0.17 0.3 )	%  Pocasi=mlha/mrholení  Teplota=-18 až -12 °C
+		( 0.08 0.1 0.35 0.17 0.3 )	%  Pocasi=mlha/mrholení  Teplota=-12 až -8 °C
+		( 0.076 0.095 0.334 0.162 0.333 )	%  Pocasi=mlha/mrholení  Teplota=-8 až -4 °C
+		( 0.064 0.08 0.28 0.136 0.44 )	%  Pocasi=mlha/mrholení  Teplota=-4 až 0 °C
+		( 0.038 0.014 0.164 0.08 0.704 )	%  Pocasi=mlha/mrholení  Teplota=0 až +4 °C
+		( 0.006 0.008 0.09 0.044 0.852 ));	%  Pocasi=mlha/mrholení  Teplota=+4 až +10 °C
+    }
+
+    potential (Vosk | Teplota Vlhkost Snih)
+    {
+	data = (( 0.904 0.081 0.005 0.005 0.005 )	%  Teplota=-18 až -12 °C  Vlhkost=nízká (< 50 %)  Snih=nový
+		( 0.904 0.081 0.005 0.005 0.005 )	%  Teplota=-18 až -12 °C  Vlhkost=nízká (< 50 %)  Snih=jemný
+		( 0.904 0.081 0.005 0.005 0.005 )	%  Teplota=-18 až -12 °C  Vlhkost=nízká (< 50 %)  Snih=přeměněný (starý)
+		( 0.904 0.081 0.005 0.005 0.005 )	%  Teplota=-18 až -12 °C  Vlhkost=nízká (< 50 %)  Snih=umělý
+		( 0.802 0.185 0.005 0.004 0.004 )	%  Teplota=-18 až -12 °C  Vlhkost=nízká (< 50 %)  Snih=mokrý / firn
+		( 0.904 0.081 0.005 0.005 0.005 )	%  Teplota=-18 až -12 °C  Vlhkost=střední (50–80 %)  Snih=nový
+		( 0.904 0.081 0.005 0.005 0.005 )	%  Teplota=-18 až -12 °C  Vlhkost=střední (50–80 %)  Snih=jemný
+		( 0.802 0.185 0.005 0.004 0.004 )	%  Teplota=-18 až -12 °C  Vlhkost=střední (50–80 %)  Snih=přeměněný (starý)
+		( 0.904 0.081 0.005 0.005 0.005 )	%  Teplota=-18 až -12 °C  Vlhkost=střední (50–80 %)  Snih=umělý
+		( 0.491 0.491 0.008 0.005 0.005 )	%  Teplota=-18 až -12 °C  Vlhkost=střední (50–80 %)  Snih=mokrý / firn
+		( 0.904 0.081 0.005 0.005 0.005 )	%  Teplota=-18 až -12 °C  Vlhkost=vysoká (> 80 %)  Snih=nový
+		( 0.835 0.152 0.005 0.004 0.004 )	%  Teplota=-18 až -12 °C  Vlhkost=vysoká (> 80 %)  Snih=jemný
+		( 0.491 0.491 0.008 0.005 0.005 )	%  Teplota=-18 až -12 °C  Vlhkost=vysoká (> 80 %)  Snih=přeměněný (starý)
+		( 0.904 0.081 0.005 0.005 0.005 )	%  Teplota=-18 až -12 °C  Vlhkost=vysoká (> 80 %)  Snih=umělý
+		( 0.181 0.782 0.029 0.004 0.004 )	%  Teplota=-18 až -12 °C  Vlhkost=vysoká (> 80 %)  Snih=mokrý / firn
+		( 0.802 0.185 0.005 0.004 0.004 )	%  Teplota=-12 až -8 °C  Vlhkost=nízká (< 50 %)  Snih=nový
+		( 0.666 0.32 0.006 0.004 0.004 )	%  Teplota=-12 až -8 °C  Vlhkost=nízká (< 50 %)  Snih=jemný
+		( 0.266 0.708 0.018 0.004 0.004 )	%  Teplota=-12 až -8 °C  Vlhkost=nízká (< 50 %)  Snih=přeměněný (starý)
+		( 0.863 0.124 0.005 0.004 0.004 )	%  Teplota=-12 až -8 °C  Vlhkost=nízká (< 50 %)  Snih=umělý
+		( 0.075 0.842 0.075 0.004 0.004 )	%  Teplota=-12 až -8 °C  Vlhkost=nízká (< 50 %)  Snih=mokrý / firn
+		( 0.491 0.491 0.008 0.005 0.005 )	%  Teplota=-12 až -8 °C  Vlhkost=střední (50–80 %)  Snih=nový
+		( 0.317 0.661 0.014 0.004 0.004 )	%  Teplota=-12 až -8 °C  Vlhkost=střední (50–80 %)  Snih=jemný
+		( 0.075 0.842 0.075 0.004 0.004 )	%  Teplota=-12 až -8 °C  Vlhkost=střední (50–80 %)  Snih=přeměněný (starý)
+		( 0.612 0.374 0.006 0.004 0.004 )	%  Teplota=-12 až -8 °C  Vlhkost=střední (50–80 %)  Snih=umělý
+		( 0.018 0.707 0.266 0.005 0.004 )	%  Teplota=-12 až -8 °C  Vlhkost=střední (50–80 %)  Snih=mokrý / firn
+		( 0.181 0.782 0.029 0.004 0.004 )	%  Teplota=-12 až -8 °C  Vlhkost=vysoká (> 80 %)  Snih=nový
+		( 0.095 0.838 0.059 0.004 0.004 )	%  Teplota=-12 až -8 °C  Vlhkost=vysoká (> 80 %)  Snih=jemný
+		( 0.018 0.707 0.266 0.005 0.004 )	%  Teplota=-12 až -8 °C  Vlhkost=vysoká (> 80 %)  Snih=přeměněný (starý)
+		( 0.266 0.708 0.018 0.004 0.004 )	%  Teplota=-12 až -8 °C  Vlhkost=vysoká (> 80 %)  Snih=umělý
+		( 0.006 0.372 0.606 0.012 0.004 )	%  Teplota=-12 až -8 °C  Vlhkost=vysoká (> 80 %)  Snih=mokrý / firn
+		( 0.018 0.707 0.266 0.005 0.004 )	%  Teplota=-8 až -4 °C  Vlhkost=nízká (< 50 %)  Snih=nový
+		( 0.009 0.55 0.43 0.007 0.004 )	%  Teplota=-8 až -4 °C  Vlhkost=nízká (< 50 %)  Snih=jemný
+		( 0.005 0.181 0.781 0.029 0.004 )	%  Teplota=-8 až -4 °C  Vlhkost=nízká (< 50 %)  Snih=přeměněný (starý)
+		( 0.029 0.781 0.181 0.005 0.004 )	%  Teplota=-8 až -4 °C  Vlhkost=nízká (< 50 %)  Snih=umělý
+		( 0.004 0.047 0.827 0.118 0.004 )	%  Teplota=-8 až -4 °C  Vlhkost=nízká (< 50 %)  Snih=mokrý / firn
+		( 0.006 0.372 0.606 0.012 0.004 )	%  Teplota=-8 až -4 °C  Vlhkost=střední (50–80 %)  Snih=nový
+		( 0.005 0.221 0.747 0.023 0.004 )	%  Teplota=-8 až -4 °C  Vlhkost=střední (50–80 %)  Snih=jemný
+		( 0.004 0.047 0.827 0.118 0.004 )	%  Teplota=-8 až -4 °C  Vlhkost=střední (50–80 %)  Snih=přeměněný (starý)
+		( 0.008 0.49 0.49 0.008 0.004 )	%  Teplota=-8 až -4 °C  Vlhkost=střední (50–80 %)  Snih=umělý
+		( 0.004 0.012 0.606 0.372 0.006 )	%  Teplota=-8 až -4 °C  Vlhkost=střední (50–80 %)  Snih=mokrý / firn
+		( 0.004 0.118 0.827 0.047 0.004 )	%  Teplota=-8 až -4 °C  Vlhkost=vysoká (> 80 %)  Snih=nový
+		( 0.004 0.059 0.838 0.095 0.004 )	%  Teplota=-8 až -4 °C  Vlhkost=vysoká (> 80 %)  Snih=jemný
+		( 0.004 0.012 0.606 0.372 0.006 )	%  Teplota=-8 až -4 °C  Vlhkost=vysoká (> 80 %)  Snih=přeměněný (starý)
+		( 0.005 0.181 0.781 0.029 0.004 )	%  Teplota=-8 až -4 °C  Vlhkost=vysoká (> 80 %)  Snih=umělý
+		( 0.004 0.005 0.266 0.707 0.018 )	%  Teplota=-8 až -4 °C  Vlhkost=vysoká (> 80 %)  Snih=mokrý / firn
+		( 0.004 0.047 0.827 0.118 0.004 )	%  Teplota=-4 až 0 °C  Vlhkost=nízká (< 50 %)  Snih=nový
+		( 0.004 0.023 0.747 0.221 0.005 )	%  Teplota=-4 až 0 °C  Vlhkost=nízká (< 50 %)  Snih=jemný
+		( 0.004 0.006 0.372 0.606 0.012 )	%  Teplota=-4 až 0 °C  Vlhkost=nízká (< 50 %)  Snih=přeměněný (starý)
+		( 0.004 0.075 0.842 0.075 0.004 )	%  Teplota=-4 až 0 °C  Vlhkost=nízká (< 50 %)  Snih=umělý
+		( 0.004 0.004 0.118 0.827 0.047 )	%  Teplota=-4 až 0 °C  Vlhkost=nízká (< 50 %)  Snih=mokrý / firn
+		( 0.004 0.012 0.606 0.372 0.006 )	%  Teplota=-4 až 0 °C  Vlhkost=střední (50–80 %)  Snih=nový
+		( 0.004 0.007 0.43 0.55 0.009 )	%  Teplota=-4 až 0 °C  Vlhkost=střední (50–80 %)  Snih=jemný
+		( 0.004 0.004 0.118 0.827 0.047 )	%  Teplota=-4 až 0 °C  Vlhkost=střední (50–80 %)  Snih=přeměněný (starý)
+		( 0.004 0.018 0.707 0.266 0.005 )	%  Teplota=-4 až 0 °C  Vlhkost=střední (50–80 %)  Snih=umělý
+		( 0.004 0.004 0.029 0.782 0.181 )	%  Teplota=-4 až 0 °C  Vlhkost=střední (50–80 %)  Snih=mokrý / firn
+		( 0.004 0.005 0.266 0.707 0.018 )	%  Teplota=-4 až 0 °C  Vlhkost=vysoká (> 80 %)  Snih=nový
+		( 0.004 0.004 0.147 0.808 0.037 )	%  Teplota=-4 až 0 °C  Vlhkost=vysoká (> 80 %)  Snih=jemný
+		( 0.004 0.004 0.029 0.782 0.181 )	%  Teplota=-4 až 0 °C  Vlhkost=vysoká (> 80 %)  Snih=přeměněný (starý)
+		( 0.004 0.006 0.372 0.606 0.012 )	%  Teplota=-4 až 0 °C  Vlhkost=vysoká (> 80 %)  Snih=umělý
+		( 0.005 0.005 0.008 0.491 0.491 )	%  Teplota=-4 až 0 °C  Vlhkost=vysoká (> 80 %)  Snih=mokrý / firn
+		( 0.004 0.004 0.118 0.827 0.047 )	%  Teplota=0 až +4 °C  Vlhkost=nízká (< 50 %)  Snih=nový
+		( 0.004 0.004 0.059 0.838 0.095 )	%  Teplota=0 až +4 °C  Vlhkost=nízká (< 50 %)  Snih=jemný
+		( 0.004 0.004 0.012 0.608 0.372 )	%  Teplota=0 až +4 °C  Vlhkost=nízká (< 50 %)  Snih=přeměněný (starý)
+		( 0.004 0.005 0.181 0.781 0.029 )	%  Teplota=0 až +4 °C  Vlhkost=nízká (< 50 %)  Snih=umělý
+		( 0.004 0.004 0.005 0.27 0.717 )	%  Teplota=0 až +4 °C  Vlhkost=nízká (< 50 %)  Snih=mokrý / firn
+		( 0.004 0.004 0.029 0.782 0.181 )	%  Teplota=0 až +4 °C  Vlhkost=střední (50–80 %)  Snih=nový
+		( 0.004 0.004 0.014 0.661 0.317 )	%  Teplota=0 až +4 °C  Vlhkost=střední (50–80 %)  Snih=jemný
+		( 0.004 0.004 0.005 0.27 0.717 )	%  Teplota=0 až +4 °C  Vlhkost=střední (50–80 %)  Snih=přeměněný (starý)
+		( 0.004 0.004 0.047 0.827 0.118 )	%  Teplota=0 až +4 °C  Vlhkost=střední (50–80 %)  Snih=umělý
+		( 0.005 0.005 0.005 0.081 0.904 )	%  Teplota=0 až +4 °C  Vlhkost=střední (50–80 %)  Snih=mokrý / firn
+		( 0.005 0.005 0.008 0.491 0.491 )	%  Teplota=0 až +4 °C  Vlhkost=vysoká (> 80 %)  Snih=nový
+		( 0.004 0.004 0.006 0.32 0.666 )	%  Teplota=0 až +4 °C  Vlhkost=vysoká (> 80 %)  Snih=jemný
+		( 0.005 0.005 0.005 0.081 0.904 )	%  Teplota=0 až +4 °C  Vlhkost=vysoká (> 80 %)  Snih=přeměněný (starý)
+		( 0.004 0.004 0.012 0.608 0.372 )	%  Teplota=0 až +4 °C  Vlhkost=vysoká (> 80 %)  Snih=umělý
+		( 0.005 0.005 0.005 0.081 0.904 )	%  Teplota=0 až +4 °C  Vlhkost=vysoká (> 80 %)  Snih=mokrý / firn
+		( 0.004 0.004 0.012 0.608 0.372 )	%  Teplota=+4 až +10 °C  Vlhkost=nízká (< 50 %)  Snih=nový
+		( 0.005 0.005 0.007 0.432 0.551 )	%  Teplota=+4 až +10 °C  Vlhkost=nízká (< 50 %)  Snih=jemný
+		( 0.004 0.004 0.005 0.124 0.863 )	%  Teplota=+4 až +10 °C  Vlhkost=nízká (< 50 %)  Snih=přeměněný (starý)
+		( 0.004 0.004 0.018 0.708 0.266 )	%  Teplota=+4 až +10 °C  Vlhkost=nízká (< 50 %)  Snih=umělý
+		( 0.005 0.005 0.005 0.081 0.904 )	%  Teplota=+4 až +10 °C  Vlhkost=nízká (< 50 %)  Snih=mokrý / firn
+		( 0.004 0.004 0.005 0.27 0.717 )	%  Teplota=+4 až +10 °C  Vlhkost=střední (50–80 %)  Snih=nový
+		( 0.004 0.004 0.005 0.152 0.835 )	%  Teplota=+4 až +10 °C  Vlhkost=střední (50–80 %)  Snih=jemný
+		( 0.005 0.005 0.005 0.081 0.904 )	%  Teplota=+4 až +10 °C  Vlhkost=střední (50–80 %)  Snih=přeměněný (starý)
+		( 0.004 0.004 0.006 0.374 0.612 )	%  Teplota=+4 až +10 °C  Vlhkost=střední (50–80 %)  Snih=umělý
+		( 0.005 0.005 0.005 0.081 0.904 )	%  Teplota=+4 až +10 °C  Vlhkost=střední (50–80 %)  Snih=mokrý / firn
+		( 0.005 0.005 0.005 0.081 0.904 )	%  Teplota=+4 až +10 °C  Vlhkost=vysoká (> 80 %)  Snih=nový
+		( 0.005 0.005 0.005 0.081 0.904 )	%  Teplota=+4 až +10 °C  Vlhkost=vysoká (> 80 %)  Snih=jemný
+		( 0.005 0.005 0.005 0.081 0.904 )	%  Teplota=+4 až +10 °C  Vlhkost=vysoká (> 80 %)  Snih=přeměněný (starý)
+		( 0.004 0.004 0.005 0.124 0.863 )	%  Teplota=+4 až +10 °C  Vlhkost=vysoká (> 80 %)  Snih=umělý
+		( 0.005 0.005 0.005 0.081 0.904 ));	%  Teplota=+4 až +10 °C  Vlhkost=vysoká (> 80 %)  Snih=mokrý / firn
+    }
+
+    potential (Forma | Snih)
+    {
+	data = (( 0.7 0.1 0.2 )	%  Snih=nový
+		( 0.6 0.2 0.2 )	%  Snih=jemný
+		( 0.12 0.68 0.2 )	%  Snih=přeměněný (starý)
+		( 0.25 0.55 0.2 )	%  Snih=umělý
+		( 0.15 0.55 0.3 ));	%  Snih=mokrý / firn
+    }
+} % class predikce_vosku

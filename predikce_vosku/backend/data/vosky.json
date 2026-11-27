@@ -1,0 +1,81 @@
+{
+  "source": "https://swixsport.com/eu/article/wax/fluorine-free-ski-waxing-swix",
+  "waxNode": "Vosk",
+  "formNode": "Forma",
+  "series": {
+    "name": "Swix TS – Top Speed",
+    "description": "Závodní fluor-free (bez fluoru) skluzné vosky Swix. Řada TS je nástupcem fluorových vosků a je určena pro závody a nejvyšší výkon. Číslo vosku udává teplotní rozsah – čím vyšší číslo, tím teplejší podmínky."
+  },
+  "waxes": {
+    "5": {
+      "code": "TS5",
+      "name": "Top Speed 5",
+      "range": [-18, -10],
+      "color": "#2bb3a8",
+      "colorName": "tyrkysová (PS5)",
+      "description": "Vosk na velmi studený, tvrdý a suchý sníh. Tvrdá vosková vrstva odolává ostrým krystalům.",
+      "tips": "Nanášej při nižší teplotě žehličky a nech důkladně vychladnout před kartáčováním.",
+      "trainingAlt": "PS5 Turquoise"
+    },
+    "6": {
+      "code": "TS6",
+      "name": "Top Speed 6",
+      "range": [-12, -6],
+      "color": "#2f6fd1",
+      "colorName": "modrá (PS6)",
+      "description": "Vosk pro studené podmínky a suchý sníh.",
+      "tips": "Vhodný i jako podkladová vrstva pod teplejší vosk ve studených dnech.",
+      "trainingAlt": "PS6 Blue"
+    },
+    "7": {
+      "code": "TS7",
+      "name": "Top Speed 7",
+      "range": [-8, -2],
+      "color": "#7b4fc9",
+      "colorName": "fialová (PS7)",
+      "description": "Univerzální vosk pro mírný mráz – nejčastější podmínky běžecké sezóny.",
+      "tips": "Bezpečná volba, když se teplota pohybuje mezi -2 a -8 °C.",
+      "trainingAlt": "PS7 Violet"
+    },
+    "8": {
+      "code": "TS8",
+      "name": "Top Speed 8",
+      "range": [-4, 4],
+      "color": "#d23a3a",
+      "colorName": "červená (PS8)",
+      "description": "Vosk pro podmínky kolem nuly a vlhnoucí sníh.",
+      "tips": "Při kolísání teploty kolem nuly během dne je to nejuniverzálnější volba.",
+      "trainingAlt": "PS8 Red"
+    },
+    "10": {
+      "code": "TS10",
+      "name": "Top Speed 10",
+      "range": [0, 10],
+      "color": "#e0b80f",
+      "colorName": "žlutá (PS10)",
+      "description": "Vosk pro teplé podmínky, mokrý sníh a firn. Odpuzuje vodu a snižuje sání.",
+      "tips": "Na mokrém sněhu kombinuj s hrubší strukturou skluznice.",
+      "trainingAlt": "PS10 Yellow"
+    }
+  },
+  "forms": {
+    "TSP prášek": {
+      "code": "TSP",
+      "name": "Top Speed Powder",
+      "description": "Práškový vosk. Podle Swixu funguje výborně na nový a jemný sníh.",
+      "tips": "Nasyp tenkou vrstvu, zažehli, nech vychladnout, kartáčuj."
+    },
+    "TSB tuhý": {
+      "code": "TSB",
+      "name": "Top Speed Black (tuhý)",
+      "description": "Tuhý závodní vosk. Podle Swixu dává nejlepší výsledky na přeměněném, tzv. starém sněhu.",
+      "tips": "Nažehli, nech vychladnout, seškrab a vykartáčuj."
+    },
+    "TSL tekutý": {
+      "code": "TSL",
+      "name": "Top Speed Liquid",
+      "description": "Tekutý vosk pro rychlou aplikaci. Swix doporučuje používat TSL společně s Roto Fleece.",
+      "tips": "Nanes na skluznici, nech zaschnout a rozleštěte rotačním Roto Fleece."
+    }
+  }
+}
